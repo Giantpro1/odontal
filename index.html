@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odontal Dental Clinic — Your Smile, Our Passion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────── */
+:root{
+  --teal:   #2DBDB6;
+  --teal-d: #1E9E98;
+  --teal-l: #E6F8F7;
+  --teal-m: #A8E6E3;
+  --slate:  #3D5A65;
+  --grey:   #6B7F88;
+  --dark:   #1A2E35;
+  --white:  #FFFFFF;
+  --warm:   #FAFFFE;
+  --cream:  #F0FAFA;
+  --border: rgba(45,189,182,0.18);
+  --r: 14px;
+  --t: 0.38s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--white);color:var(--slate);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* ─── LOADER ──────────────────────────────── */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--white);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none;}
+.ld-ring{
+  width:72px;height:72px;position:relative;
+  animation:lSpin 1.2s linear infinite;
+}
+.ld-ring svg{width:100%;height:100%;}
+@keyframes lSpin{to{transform:rotate(360deg)}}
+.ld-tooth{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  animation:lSpin 1.2s linear infinite reverse;
+}
+.ld-name{
+  font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;
+  color:var(--dark);margin-top:1.2rem;letter-spacing:.02em;
+  opacity:0;animation:ldFade .6s ease .5s forwards;
+}
+.ld-name span{color:var(--teal);font-style:italic;}
+.ld-tag{
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--grey);margin-top:.35rem;
+  opacity:0;animation:ldFade .5s ease .75s forwards;
+}
+.ld-bar{
+  width:80px;height:2px;background:rgba(45,189,182,.15);
+  border-radius:4px;margin-top:2rem;overflow:hidden;
+  opacity:0;animation:ldFade .4s ease .9s forwards;
+}
+.ld-fill{
+  height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-m));
+  border-radius:4px;animation:ldBar 1.4s ease 1s forwards;
+}
+@keyframes ldFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ldBar{from{width:0}to{width:100%}}
+
+/* ─── NAVBAR ──────────────────────────────── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1.1rem 0;transition:all .35s ease;
+}
+.nav.on{
+  background:rgba(255,255,255,.97);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);padding:.75rem 0;
+  box-shadow:0 1px 0 var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-badge{
+  width:38px;height:38px;background:var(--teal);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .3s;
+}
+.logo:hover .logo-badge{transform:rotate(-6deg) scale(1.05);}
+.logo-txt{
+  font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;
+  color:var(--white);line-height:1;
+}
+.nav.on .logo-txt{color:var(--dark);}
+/* Before scroll logo text is white, override */
+.logo-name{
+  font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;
+  color:var(--white);transition:color .35s;
+}
+.nav.on .logo-name{color:var(--dark);}
+.logo-sub{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:block;margin-top:1px;}
+.nav-links a{
+  font-size:.83rem;font-weight:500;color:rgba(255,255,255,.8);
+  text-decoration:none;margin:0 .9rem;transition:color .2s;
+}
+.nav.on .nav-links a{color:var(--grey);}
+.nav-links a:hover,.nav.on .nav-links a:hover{color:var(--teal);}
+.btn-nav-book{
+  font-size:.78rem;font-weight:600;background:var(--teal);color:var(--white)!important;
+  border:none;padding:.58rem 1.4rem;border-radius:50px;text-decoration:none;
+  transition:all .3s;white-space:nowrap;letter-spacing:.03em;
+}
+.btn-nav-book:hover{background:var(--teal-d);transform:translateY(-1px);box-shadow:0 6px 18px rgba(45,189,182,.35);}
+
+/* ─── RIBBON ──────────────────────────────── */
+#ribbon{
+  background:var(--teal);padding:.65rem 0;
+}
+.rib-inner{
+  display:flex;align-items:center;gap:2rem;flex-wrap:wrap;
+  font-size:.73rem;color:rgba(255,255,255,.88);font-weight:500;
+}
+.rib-dot{width:6px;height:6px;background:#fff;border-radius:50%;opacity:.7;flex-shrink:0;}
+.rib-item{display:flex;align-items:center;gap:.4rem;}
+.rib-phone{margin-left:auto;color:rgba(255,255,255,.95);text-decoration:none;font-weight:600;display:flex;align-items:center;gap:.4rem;}
+.rib-phone:hover{color:var(--white);}
+
+/* ─── HERO ────────────────────────────────── */
+#hero{
+  min-height:100vh;
+  background:linear-gradient(145deg,var(--dark) 0%,var(--slate) 50%,#2A7A75 100%);
+  display:flex;align-items:center;position:relative;overflow:hidden;
+  padding-top:5.5rem;
+}
+/* Diagonal clip bottom */
+#hero::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:100px;
+  background:var(--warm);
+  clip-path:ellipse(60% 100% at 50% 100%);
+}
+.h-orb{position:absolute;border-radius:50%;pointer-events:none;}
+.ho1{width:500px;height:500px;background:var(--teal);opacity:.08;filter:blur(80px);top:-150px;right:-80px;}
+.ho2{width:350px;height:350px;background:var(--teal-m);opacity:.1;filter:blur(60px);bottom:-100px;left:-50px;}
+
+/* Dot grid texture */
+#hero .dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+.h-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;width:100%;
+  position:relative;z-index:1;
+}
+.h-chip{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(45,189,182,.2);border:1px solid rgba(45,189,182,.35);
+  border-radius:50px;padding:.35rem .9rem;
+  font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--teal-m);margin-bottom:1.5rem;
+}
+.h-chip-dot{width:5px;height:5px;background:var(--teal);border-radius:50%;animation:hPulse 2s infinite;}
+@keyframes hPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.h-head{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:clamp(2.8rem,5vw,4.8rem);color:var(--white);
+  line-height:1.08;letter-spacing:-.02em;margin-bottom:1.5rem;
+}
+.h-head em{font-style:italic;color:var(--teal-m);}
+.h-sub{
+  font-size:.97rem;color:rgba(255,255,255,.58);line-height:1.78;
+  max-width:400px;margin-bottom:2.5rem;font-weight:300;
+}
+.h-ctas{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+.btn-hero-p{
+  font-size:.85rem;font-weight:600;background:var(--teal);color:var(--white);
+  border:none;padding:.9rem 2rem;border-radius:50px;text-decoration:none;
+  transition:all .3s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-hero-p:hover{background:var(--teal-d);color:var(--white);transform:translateY(-2px);box-shadow:0 12px 28px rgba(45,189,182,.4);}
+.btn-hero-g{
+  font-size:.85rem;font-weight:500;color:rgba(255,255,255,.7);
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+  border-bottom:1px solid rgba(255,255,255,.2);padding:.9rem 0;transition:all .3s;
+}
+.btn-hero-g:hover{color:var(--white);border-color:rgba(255,255,255,.6);}
+.h-stats{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.1);}
+.s-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--white);line-height:1;}
+.s-n span{color:var(--teal);}
+.s-l{font-size:.68rem;color:rgba(255,255,255,.42);letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem;}
+
+/* Hero card */
+.h-card{
+  background:rgba(255,255,255,.08);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.12);border-radius:24px;
+  overflow:hidden;position:relative;
+}
+.h-img-wrap{width:100%;aspect-ratio:3/4;position:relative;overflow:hidden;background:#1A3535;}
+.h-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1581585099073-d9f7fca94d61?w=900&q=88&auto=format&fit=crop') center/cover no-repeat;
+  transition:transform 6s ease;
+}
+.h-card:hover .h-img{transform:scale(1.04);}
+.h-img-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(26,46,53,.06) 0%,rgba(26,46,53,.6) 100%);
+}
+/* Teal accent strip on card */
+.h-card-strip{
+  position:absolute;top:0;left:0;width:4px;height:100%;background:var(--teal);
+}
+.h-badge{
+  position:absolute;bottom:1.3rem;left:1.3rem;right:1.3rem;
+  background:rgba(26,46,53,.92);backdrop-filter:blur(16px);
+  border:1px solid rgba(45,189,182,.25);border-radius:12px;
+  padding:.9rem 1.1rem;display:flex;align-items:center;gap:.85rem;
+}
+.h-badge-icon{
+  width:36px;height:36px;background:var(--teal);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.h-badge-t{font-size:.75rem;color:var(--white);font-weight:600;}
+.h-badge-s{font-size:.64rem;color:rgba(255,255,255,.45);margin-top:1px;}
+.h-ftag{
+  position:absolute;top:1.2rem;right:1.2rem;
+  background:var(--white);border-radius:10px;padding:.5rem .8rem;
+  box-shadow:0 6px 24px rgba(0,0,0,.2);display:flex;align-items:center;gap:.45rem;
+  white-space:nowrap;z-index:10;
+}
+.h-fdot{width:6px;height:6px;background:#22c55e;border-radius:50%;flex-shrink:0;animation:hPulse 2s infinite;}
+.h-ftxt{font-size:.7rem;font-weight:600;color:var(--dark);}
+
+/* ─── SHARED SECTION ─────────────────────── */
+section{padding:6rem 0;}
+.s-chip{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--teal-l);border-radius:50px;
+  padding:.3rem .9rem;font-size:.67rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);
+  margin-bottom:.85rem;
+}
+.s-title{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:clamp(2rem,3.5vw,3rem);line-height:1.15;
+  color:var(--dark);letter-spacing:-.015em;
+}
+.s-title em{font-style:italic;color:var(--teal);}
+.s-sub{
+  font-size:.93rem;color:var(--grey);line-height:1.8;
+  max-width:450px;margin-top:.85rem;font-weight:400;
+}
+
+/* ─── SERVICES ───────────────────────────── */
+#services{background:var(--cream);}
+.cat-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.ctab{
+  font-size:.73rem;font-weight:600;padding:.4rem 1rem;
+  border-radius:50px;border:1.5px solid var(--border);
+  background:transparent;color:var(--grey);cursor:pointer;transition:all .22s;
+}
+.ctab:hover{border-color:var(--teal);color:var(--teal);}
+.ctab.on{background:var(--teal);border-color:var(--teal);color:var(--white);}
+
+.svc-grid{display:none;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem;}
+.svc-grid.show{display:grid;}
+
+.sc{
+  background:var(--white);border:1.5px solid rgba(45,189,182,.12);
+  border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;
+  transition:all var(--t);position:relative;
+}
+.sc:hover{
+  transform:translateY(-5px);
+  box-shadow:0 16px 40px rgba(45,189,182,.14);
+  border-color:rgba(45,189,182,.4);
+}
+.sc-top-strip{height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-m));transform:scaleX(0);transform-origin:left;transition:transform var(--t);}
+.sc:hover .sc-top-strip{transform:scaleX(1);}
+.sc-img{width:100%;height:130px;object-fit:cover;background:var(--teal-l);display:block;}
+.sc-body{padding:1.15rem;flex:1;display:flex;flex-direction:column;}
+.sc-cat{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.35rem;}
+.sc-name{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:600;color:var(--dark);margin-bottom:.35rem;}
+.sc-desc{font-size:.77rem;color:var(--grey);line-height:1.65;flex:1;font-weight:400;}
+.sc-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.8rem 1.15rem;border-top:1px solid rgba(45,189,182,.1);
+  background:var(--teal-l);
+}
+.sc-dur{font-size:.67rem;color:var(--grey);}
+.sc-bk{
+  font-size:.72rem;font-weight:700;color:var(--teal-d);text-decoration:none;
+  display:inline-flex;align-items:center;gap:.3rem;transition:gap .2s;letter-spacing:.02em;
+}
+.sc-bk:hover{gap:.55rem;color:var(--dark);}
+
+/* ─── WHY US ─────────────────────────────── */
+#why{background:var(--white);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.why-card{
+  background:var(--cream);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:2rem;text-align:center;
+  transition:all var(--t);
+}
+.why-card:hover{
+  background:var(--teal);border-color:var(--teal);
+  transform:translateY(-4px);box-shadow:0 14px 36px rgba(45,189,182,.25);
+}
+.why-icon{
+  width:52px;height:52px;background:var(--teal-l);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.2rem;transition:all .3s;
+}
+.why-card:hover .why-icon{background:rgba(255,255,255,.2);}
+.why-card:hover .why-icon svg path,.why-card:hover .why-icon svg circle{stroke:white;}
+.why-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:var(--dark);margin-bottom:.5rem;transition:color .3s;}
+.why-card:hover .why-title,.why-card:hover .why-desc{color:var(--white);}
+.why-desc{font-size:.78rem;color:var(--grey);line-height:1.7;font-weight:400;transition:color .3s;}
+
+/* Trust numbers */
+.trust-strip{
+  background:linear-gradient(135deg,var(--dark) 0%,var(--slate) 100%);
+  border-radius:var(--r);padding:2.5rem 3rem;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2rem;text-align:center;margin-top:3.5rem;
+}
+.tn{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:700;color:var(--white);line-height:1;}
+.tn span{color:var(--teal);}
+.tl{font-size:.68rem;color:rgba(255,255,255,.48);letter-spacing:.12em;text-transform:uppercase;margin-top:.35rem;}
+
+/* ─── PROCESS ────────────────────────────── */
+#process{
+  background:var(--teal);
+  clip-path:polygon(0 5%,100% 0,100% 95%,0 100%);
+  padding:8rem 0;
+}
+.p-title-inv{
+  font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:700;color:var(--white);letter-spacing:-.015em;margin-bottom:.6rem;
+}
+.p-title-inv em{font-style:italic;color:var(--teal-l);}
+.p-sub-inv{font-size:.93rem;color:rgba(255,255,255,.65);line-height:1.78;font-weight:300;max-width:440px;}
+
+.p-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2rem;margin-top:3.5rem;position:relative;
+}
+.p-steps::before{
+  content:'';position:absolute;top:26px;
+  left:calc(12.5% + 20px);right:calc(12.5% + 20px);
+  height:1px;background:rgba(255,255,255,.25);
+}
+.p-step{text-align:center;position:relative;z-index:1;}
+.p-num{
+  width:52px;height:52px;border:2px solid rgba(255,255,255,.35);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;
+  font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;
+  color:var(--white);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);
+  transition:all .3s;
+}
+.p-step:hover .p-num{background:var(--white);color:var(--teal);border-color:var(--white);}
+.p-t{font-weight:700;font-size:.88rem;color:var(--white);margin-bottom:.4rem;}
+.p-d{font-size:.75rem;color:rgba(255,255,255,.65);line-height:1.65;}
+
+/* ─── BOOKING ────────────────────────────── */
+#booking{background:var(--warm);}
+.bk-wrap{
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:24px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(45,189,182,.08);
+}
+.bk-left{
+  background:var(--teal);padding:3rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.bk-l-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:.6rem;}
+.bk-l-sub{font-size:.85rem;color:rgba(255,255,255,.65);line-height:1.7;font-weight:300;margin-bottom:2rem;}
+.inf2{display:flex;align-items:flex-start;gap:.85rem;margin-bottom:1.2rem;}
+.inf2-icon{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.inf2-lbl{font-size:.65rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;}
+.inf2-val{font-size:.85rem;color:rgba(255,255,255,.88);font-weight:500;margin-top:.1rem;}
+.inf2-val a{color:var(--teal-l);text-decoration:none;}
+.hrs-g2{display:grid;grid-template-columns:1fr 1fr;gap:.18rem .8rem;margin-top:.4rem;}
+.hr2{display:flex;justify-content:space-between;font-size:.74rem;padding:.15rem 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.hrd{color:rgba(255,255,255,.5);}
+.hrt{color:rgba(255,255,255,.85);}
+.hrc{color:rgba(255,255,255,.28);}
+.bk-setmore{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  border-radius:50px;padding:.55rem 1.1rem;font-size:.75rem;font-weight:600;
+  color:var(--white);text-decoration:none;transition:all .25s;margin-top:1.5rem;
+}
+.bk-setmore:hover{background:rgba(255,255,255,.25);color:var(--white);}
+
+.bk-right{padding:3rem;}
+.bk-r-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--dark);margin-bottom:.35rem;}
+.bk-r-sub{font-size:.8rem;color:var(--grey);margin-bottom:2rem;}
+.flbl{font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-d);margin-bottom:.35rem;display:block;}
+.finp{
+  width:100%;background:var(--cream);border:1.5px solid var(--border);
+  border-radius:10px;padding:.75rem 1rem;color:var(--dark);
+  font-size:.87rem;font-family:'Nunito',sans-serif;outline:none;transition:all .3s;
+  -webkit-appearance:none;appearance:none;
+}
+.finp::placeholder{color:var(--grey);opacity:.55;}
+.finp:focus{border-color:var(--teal);background:var(--white);box-shadow:0 0 0 3px rgba(45,189,182,.1);}
+.finp option{background:var(--white);}
+.tslots{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem;}
+.tslot{
+  padding:.4rem .9rem;border:1.5px solid var(--border);border-radius:50px;
+  font-size:.73rem;font-weight:600;color:var(--grey);cursor:pointer;
+  transition:all .2s;background:var(--cream);
+}
+.tslot:hover,.tslot.sel{background:var(--teal);border-color:var(--teal);color:var(--white);}
+.btn-bk2{
+  width:100%;background:var(--teal);color:var(--white);border:none;
+  padding:.95rem 2rem;border-radius:50px;font-size:.9rem;font-weight:700;
+  cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;
+  gap:.5rem;margin-top:1.75rem;font-family:'Nunito',sans-serif;letter-spacing:.03em;
+}
+.btn-bk2:hover{background:var(--teal-d);transform:translateY(-2px);box-shadow:0 12px 28px rgba(45,189,182,.35);}
+.bk-success2{text-align:center;padding:3rem 1rem;display:none;}
+.sc2-icon{width:64px;height:64px;background:rgba(45,189,182,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;}
+.sc2-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dark);font-weight:700;margin-bottom:.5rem;}
+.sc2-sub{font-size:.83rem;color:var(--grey);}
+
+/* ─── CTA FINAL ──────────────────────────── */
+#cta{
+  background:var(--dark);
+  text-align:center;padding:8rem 0;
+  position:relative;overflow:hidden;
+}
+#cta::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(45,189,182,.06) 1px,transparent 1px);
+  background-size:30px 30px;
+}
+.cta-h{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:clamp(2.4rem,4.5vw,4rem);color:var(--white);
+  line-height:1.12;letter-spacing:-.02em;margin-bottom:1.2rem;
+}
+.cta-h em{font-style:italic;color:var(--teal);}
+.cta-s{font-size:.95rem;color:rgba(255,255,255,.5);max-width:400px;margin:0 auto 2.5rem;line-height:1.78;font-weight:300;}
+.btn-cta{
+  font-size:.88rem;font-weight:700;background:var(--teal);color:var(--white);
+  border:none;padding:1rem 2.5rem;border-radius:50px;text-decoration:none;
+  transition:all .3s;display:inline-flex;align-items:center;gap:.55rem;
+}
+.btn-cta:hover{background:var(--teal-d);color:var(--white);transform:translateY(-2px);box-shadow:0 14px 32px rgba(45,189,182,.4);}
+.btn-cta-ph{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;
+  color:rgba(255,255,255,.5);text-decoration:none;margin-left:1rem;
+  transition:color .2s;
+}
+.btn-cta-ph:hover{color:var(--teal);}
+
+/* ─── FOOTER ──────────────────────────────── */
+footer{background:#111E24;padding:4rem 0 2rem;}
+.f-logo-n{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);}
+.f-tag2{font-size:.77rem;color:rgba(255,255,255,.32);margin-top:.3rem;font-weight:300;max-width:220px;line-height:1.65;}
+.f-h{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1rem;font-weight:600;}
+.f-a{display:block;font-size:.79rem;color:rgba(255,255,255,.55);text-decoration:none;margin-bottom:.45rem;transition:color .2s;}
+.f-a:hover{color:var(--teal);}
+.f-bot2{border-top:1px solid rgba(255,255,255,.06);margin-top:3rem;padding-top:1.5rem;font-size:.71rem;color:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+.f-ig{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.78rem;color:rgba(255,255,255,.55);text-decoration:none;
+  border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:.4rem .9rem;
+  transition:all .25s;
+}
+.f-ig:hover{border-color:var(--teal);color:var(--teal);}
+
+/* ─── ANIM ───────────────────────────────── */
+.fu{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.fu.vis{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ─── RESPONSIVE ─────────────────────────── */
+@media(max-width:992px){
+  .h-grid{grid-template-columns:1fr;gap:3rem;padding-top:2rem;}
+  .h-vis2{order:-1;max-width:380px;margin:0 auto;}
+  .p-steps{grid-template-columns:repeat(2,1fr);}
+  .p-steps::before{display:none;}
+  .trust-strip,.why-grid{grid-template-columns:repeat(2,1fr);}
+  .rib-phone{margin-left:0;}
+  .bk-left{border-radius:0;}
+}
+@media(max-width:576px){
+  section{padding:4rem 0;}
+  #process{clip-path:none;padding:5rem 0;}
+  .h-stats{gap:1.5rem;}
+  .trust-strip{padding:2rem 1.5rem;}
+  .bk-right,.bk-left{padding:2rem 1.25rem;}
+  .p-steps{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .rib-inner{gap:.8rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-ring">
+    <svg viewBox="0 0 72 72" fill="none">
+      <circle cx="36" cy="36" r="32" stroke="rgba(45,189,182,.15)" stroke-width="3"/>
+      <path d="M36 4 A32 32 0 0 1 68 36" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="ld-tooth">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path d="M6 5.5C6 5.5 4 6.5 3.5 9.5C3 12.5 3.5 15 4.5 17C5.5 19 6 24 7.5 24C9 24 9.5 19 10 17C10.5 15 11 14 14 14C17 14 17.5 15 18 17C18.5 19 19 24 20.5 24C22 24 22.5 19 23.5 17C24.5 15 25 12.5 24.5 9.5C24 6.5 22 5.5 20 5.5C18 5.5 16.5 6.5 14 6.5C11.5 6.5 10 5.5 8 5.5C7 5.5 6.4 5.5 6 5.5Z"
+          stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="ld-name"><span>Odontal</span> Dental Clinic</div>
+  <div class="ld-tag">Your Smile, Our Passion</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-badge">
+          <!-- Tooth icon SVG matching their logo style -->
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path d="M4.5 4.5C4.5 4.5 3 5 2.5 7.5C2 10 2.5 12 3.5 14C4 15.5 4.5 20 5.8 20C7 20 7.5 15.5 8 14C8.5 12.5 9 12 11 12C13 12 13.5 12.5 14 14C14.5 15.5 15 20 16.2 20C17.5 20 18 15.5 18.5 14C19.5 12 20 10 19.5 7.5C19 5 17.5 4.5 16 4.5C14.5 4.5 13 5.5 11 5.5C9 5.5 7.5 4.5 6 4.5C5.2 4.5 4.8 4.5 4.5 4.5Z"
+              stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 8C7 8 8.8 9 11 9C13.2 9 15 8 15 8" stroke="white" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-name">Odontal</span>
+          <span class="logo-sub">Dental Clinic</span>
+        </div>
+      </a>
+      <div class="nav-links d-none d-lg-block">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#process">How It Works</a>
+        <a href="#booking">Contact</a>
+      </div>
+      <a href="#booking" class="btn-nav-book">Book Appointment</a>
+    </div>
+  </div>
+</nav>
+
+<!-- RIBBON -->
+<div id="ribbon">
+  <div class="container">
+    <div class="rib-inner">
+      <div class="rib-item"><div class="rib-dot"></div>Now Open</div>
+      <div class="rib-item">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.5" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/><path d="M6 3.5V6L7.5 7.5" stroke="rgba(255,255,255,.7)" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <strong>Mon–Fri</strong> 8:00 AM – 6:00 PM
+      </div>
+      <div class="rib-item">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.5" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/><path d="M6 3.5V6L7.5 7.5" stroke="rgba(255,255,255,.7)" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <strong>Saturday</strong> 9:00 AM – 4:00 PM
+      </div>
+      <div class="rib-item"><strong style="opacity:.7">Sunday</strong> Closed</div>
+      <a href="tel:+2340000000000" class="rib-phone">
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1.5 2C1.5 2 2.2 1.4 3.3 2.5C4.4 3.6 4 4.1 4.7 4.8C5.4 5.5 5.8 5.1 6.9 6.2C8 7.3 7.3 8.1 7.3 8.1C7.3 8.1 5.5 8.6 3.1 6.2C0.7 3.8 1.5 2 1.5 2Z" stroke="rgba(255,255,255,.9)" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Contact Us
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-orb ho1"></div>
+  <div class="h-orb ho2"></div>
+  <div class="dots"></div>
+  <div class="container">
+    <div class="h-grid">
+      <div>
+        <div class="h-chip"><div class="h-chip-dot"></div>Odontal Dental Clinic · Nigeria</div>
+        <h1 class="h-head">Your Smile<br>Is Our <em>Greatest</em><br>Passion.</h1>
+        <p class="h-sub">Exceptional dental care delivered with warmth, precision, and a genuine commitment to your smile and wellbeing.</p>
+        <div class="h-ctas">
+          <a href="#booking" class="btn-hero-p">
+            Book Appointment
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#services" class="btn-hero-g">
+            Our Services
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="h-stats">
+          <div><div class="s-n">500<span>+</span></div><div class="s-l">Happy Patients</div></div>
+          <div><div class="s-n">10<span>+</span></div><div class="s-l">Services Offered</div></div>
+          <div><div class="s-n">5.0<span>★</span></div><div class="s-l">Patient Rating</div></div>
+        </div>
+      </div>
+      <div class="h-vis2">
+        <div class="h-card">
+          <div class="h-card-strip"></div>
+          <div class="h-img-wrap">
+            <div class="h-img"></div>
+            <div class="h-img-ov"></div>
+          </div>
+          <div class="h-badge">
+            <div class="h-badge-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M3.5 3.5C3.5 3.5 2 4 1.5 6.5C1 9 1.5 11 2.5 12.5C3 13.5 3.5 17.5 5 17.5C6.5 17.5 7 13.5 7.5 12.5C8 11.5 8.5 11 9 11C9.5 11 10 11.5 10.5 12.5C11 13.5 11.5 17.5 13 17.5C14.5 17.5 15 13.5 15.5 12.5C16.5 11 17 9 16.5 6.5C16 4 14.5 3.5 13 3.5C11.5 3.5 10.5 4.5 9 4.5C7.5 4.5 6.5 3.5 5 3.5C4.2 3.5 3.8 3.5 3.5 3.5Z"
+                  stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="h-badge-t">Odontal Dental Clinic</div>
+              <div class="h-badge-s">Expert dental care · Nigeria</div>
+            </div>
+          </div>
+          <div class="h-ftag">
+            <div class="h-fdot"></div>
+            <span class="h-ftxt">Accepting new patients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-lg-6">
+        <div class="s-chip">Our Services</div>
+        <h2 class="s-title fu">Everything your <em>smile needs</em></h2>
+        <p class="s-sub fu d1">Comprehensive dental care across all specialties — from routine cleaning to full smile transformations.</p>
+      </div>
+    </div>
+
+    <div class="cat-row fu d2">
+      <button class="ctab on" data-c="all">All Services</button>
+      <button class="ctab" data-c="general">General</button>
+      <button class="ctab" data-c="cosmetic">Cosmetic</button>
+      <button class="ctab" data-c="restore">Restorative</button>
+      <button class="ctab" data-c="ortho">Orthodontics</button>
+      <button class="ctab" data-c="kids">Paediatric</button>
+    </div>
+
+    <div class="svc-grid show" id="sgrid">
+
+      <!-- GENERAL -->
+      <div class="sc" data-c="general">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fi6zngZBrG0a/b82051c9-9136-43bd-82db-afa18aaa7272.jpeg?crop=1280;1280;320;0" alt="Scaling & Polishing" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">General</div>
+          <div class="sc-name">Scaling & Polishing</div>
+          <div class="sc-desc">Professional deep cleaning that removes plaque, tartar, and stains for healthier gums and a brighter smile.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">30 mins</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="sc" data-c="general">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fxPkBopdmLrk/2509b5ac-2427-4bd0-b65a-5c63f15118a9.jpeg?crop=853;853;214;0" alt="Consultation" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">General</div>
+          <div class="sc-name">Dental Consultation</div>
+          <div class="sc-desc">Thorough in-person assessment with our dental professionals to diagnose and plan the best treatment for you.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">15 – 30 mins</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="sc" data-c="general">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fEVr0nUpP2Fk/8da54219-cd93-40c5-bc8d-22bf61a8df55.jpeg?crop=1280;1280;154;0" alt="Dental X-Ray" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">General</div>
+          <div class="sc-name">Dental X-Ray</div>
+          <div class="sc-desc">Quick, painless digital imaging to detect hidden cavities, bone loss, and issues invisible to the naked eye.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">15 mins</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="sc" data-c="general">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fPehU9cwHl7e/e21429fb-ccb7-4947-a0e7-e9715fc12b53.jpeg?crop=1280;1280;0;0" alt="Tooth Extraction" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">General</div>
+          <div class="sc-name">Tooth Extraction</div>
+          <div class="sc-desc">Routine and surgical removal of damaged, decayed, or impacted teeth — performed comfortably under anesthesia.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">30 – 60 mins</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <!-- COSMETIC -->
+      <div class="sc" data-c="cosmetic">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fiQFbd6x07p9/2aa8c9fa-6243-4699-8d0f-a2964052fd94.jpeg?crop=1708;1708;0;426" alt="Teeth Whitening" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">Cosmetic</div>
+          <div class="sc-name">Teeth Whitening</div>
+          <div class="sc-desc">Professional-grade whitening that removes stains and discoloration safely, brightening your smile dramatically.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">1 hr</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="sc" data-c="cosmetic">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fdDapawxjUnW/bc5670c1-f87e-4853-967f-1c6ee86d2ee1.jpeg?crop=342;342;557;1039" alt="Tooth Gems" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">Cosmetic</div>
+          <div class="sc-name">Tooth Gems</div>
+          <div class="sc-desc">Safe, fashionable crystals bonded to your teeth for a sparkling, personalised smile enhancement.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">20 mins</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="sc" data-c="cosmetic">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fJxZJvHKmIVc/582383a9-994f-413e-92bc-bbdf666d2b2c.jpeg?crop=1280;1280;320;0" alt="Dental Veneers" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">Cosmetic</div>
+          <div class="sc-name">Dental Veneers & Bonding</div>
+          <div class="sc-desc">Thin porcelain or composite shells that transform chipped, stained, or misshapen teeth into a perfect smile.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">1 – 2 hrs</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <!-- RESTORATIVE -->
+      <div class="sc" data-c="restore">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fywdjes63tnv/5829a680-8826-4eff-9581-740870e60334.jpeg?crop=510;510;1071;269" alt="Dental Crowns" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">Restorative</div>
+          <div class="sc-name">Dental Crowns</div>
+          <div class="sc-desc">Custom-made zirconia, gold alloy, or porcelain crowns that restore damaged teeth with strength and natural aesthetics.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">1 hr</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="sc" data-c="restore">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fh6XR49zvUJp/741af27f-1682-4472-9884-c5de16298b2d.jpeg?crop=1280;1280;314;0" alt="Root Canal" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">Restorative</div>
+          <div class="sc-name">Root Canal Treatment</div>
+          <div class="sc-desc">Relief from severe tooth pain by removing infected pulp and sealing the canal. Saves your natural tooth.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">30 – 60 mins</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="sc" data-c="restore">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fgEaZTw1tKbG/199a7016-5fc6-44be-a20e-4937cc496ab0.jpeg?crop=1280;1280;0;0" alt="Fillings" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">Restorative</div>
+          <div class="sc-name">Dental Fillings</div>
+          <div class="sc-desc">Tooth-colored composite or permanent fillings that restore decayed or damaged teeth beautifully and durably.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">30 mins</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <!-- ORTHODONTICS -->
+      <div class="sc" data-c="ortho">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fkN9zCVtSbzP/967489a9-a86b-4e5a-af7a-740e0a4ec917.jpeg?crop=853;853;214;0" alt="Braces" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">Orthodontics</div>
+          <div class="sc-name">Braces & Aligners</div>
+          <div class="sc-desc">Traditional and fashion braces to straighten teeth and correct bite issues — creating confident, beautiful smiles.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">Ongoing</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <!-- PAEDIATRIC -->
+      <div class="sc" data-c="kids">
+        <div class="sc-top-strip"></div>
+        <img class="sc-img" src="https://storage.anywhereworks.com/files/img/fX61GIv67Hur/8d678866-20bb-420b-88ed-d1915c6ebf66.jpeg?crop=1280;1280;640;0" alt="Kids Dentistry" loading="lazy">
+        <div class="sc-body">
+          <div class="sc-cat">Paediatric</div>
+          <div class="sc-name">Children's Dentistry</div>
+          <div class="sc-desc">Gentle, child-friendly dental care including cleanings, fillings, extractions, and fluoride — making visits fun and fear-free.</div>
+        </div>
+        <div class="sc-foot"><div class="sc-dur">30 mins</div><a href="#booking" class="sc-bk">Book <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5H9M6 2L9 5L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="row mb-0">
+      <div class="col-lg-6">
+        <div class="s-chip">Why Choose Us</div>
+        <h2 class="s-title fu">Care that goes <em>beyond</em> the chair</h2>
+        <p class="s-sub fu d1">We don't just treat teeth — we build lasting relationships built on trust, expertise, and genuine care.</p>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fu">
+        <div class="why-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L15 9H22L16 13.5L18.5 21L12 16.5L5.5 21L8 13.5L2 9H9L12 2Z" stroke="var(--teal)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="why-title">Expert Professionals</div>
+        <div class="why-desc">Qualified, experienced dentists committed to the highest clinical standards for every procedure.</div>
+      </div>
+      <div class="why-card fu d1">
+        <div class="why-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 3 16 3 9C3 6 6 4 9 5C10.5 5.5 11.5 6.5 12 7.5C12.5 6.5 13.5 5.5 15 5C18 4 21 6 21 9C21 16 12 21 12 21Z" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="why-title">Patient-First Approach</div>
+        <div class="why-desc">Your comfort, concerns, and goals guide every decision we make inside and outside the clinic.</div>
+      </div>
+      <div class="why-card fu d2">
+        <div class="why-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="var(--teal)" stroke-width="1.6"/><path d="M8 2V6M16 2V6M3 10H21" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div class="why-title">Easy Online Booking</div>
+        <div class="why-desc">Book your appointment in seconds — no long calls, no queues. Instant confirmation guaranteed.</div>
+      </div>
+      <div class="why-card fu d1">
+        <div class="why-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--teal)" stroke-width="1.6"/><path d="M12 7V12.5L15.5 15" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div class="why-title">Flexible Hours</div>
+        <div class="why-desc">Open Mon–Saturday. We work around your schedule so dental care is never inconvenient.</div>
+      </div>
+      <div class="why-card fu d2">
+        <div class="why-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 12L11 14L15 10M5 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19V5C3 3.9 3.9 3 5 3Z" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="why-title">Transparent Pricing</div>
+        <div class="why-desc">No hidden fees. Treatment costs are discussed openly before any procedure begins.</div>
+      </div>
+      <div class="why-card fu d3">
+        <div class="why-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12H20M12 4L20 12L12 20" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="why-title">Follow-up Care</div>
+        <div class="why-desc">We stay with you after treatment — guidance, reminders, and check-ins for lasting results.</div>
+      </div>
+    </div>
+
+    <div class="trust-strip fu">
+      <div><div class="tn">500<span>+</span></div><div class="tl">Patients Treated</div></div>
+      <div><div class="tn">10<span>+</span></div><div class="tl">Services Available</div></div>
+      <div><div class="tn">5.0<span>★</span></div><div class="tl">Patient Rating</div></div>
+      <div><div class="tn">Mon<span>–Sat</span></div><div class="tl">Open Weekly</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="text-center mb-2">
+      <div class="s-chip" style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);">How It Works</div>
+      <h2 class="p-title-inv fu">Your journey to a <em>perfect smile</em></h2>
+      <p class="p-sub-inv fu d1 mx-auto text-center" style="max-width:400px;">Four simple steps — from first contact to lasting results.</p>
+    </div>
+    <div class="p-steps">
+      <div class="p-step fu"><div class="p-num">01</div><div class="p-t">Book Online</div><div class="p-d">Choose your service and preferred time slot in seconds from our booking page.</div></div>
+      <div class="p-step fu d1"><div class="p-num">02</div><div class="p-t">Visit the Clinic</div><div class="p-d">Arrive to a calm, welcoming space. We review your goals and personalise your care plan.</div></div>
+      <div class="p-step fu d2"><div class="p-num">03</div><div class="p-t">Receive Treatment</div><div class="p-d">Expert, comfortable care using modern equipment — with your wellbeing as the top priority.</div></div>
+      <div class="p-step fu d3"><div class="p-num">04</div><div class="p-t">Aftercare & Support</div><div class="p-d">We follow up to ensure lasting results and are always available when you need us.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="s-chip">Book Your Visit</div>
+      <h2 class="s-title fu">Reserve your <em>appointment</em></h2>
+      <p class="s-sub fu d1 mx-auto" style="text-align:center;">Quick, simple, and confirmed instantly.</p>
+    </div>
+
+    <div class="bk-wrap fu">
+      <div class="row g-0">
+        <!-- Left info panel -->
+        <div class="col-lg-4">
+          <div class="bk-left h-100">
+            <div>
+              <div class="bk-l-title">Let's give you a reason to smile.</div>
+              <div class="bk-l-sub">Fill in the form and we'll confirm your booking promptly. First visit? We'd love to meet you.</div>
+              <div class="inf2">
+                <div class="inf2-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2.5C2 2.5 2.8 1.8 4 3C5.2 4.2 4.8 4.7 5.6 5.5C6.4 6.3 6.9 5.9 8.1 7.1C9.3 8.3 8.5 9.2 8.5 9.2C8.5 9.2 6.5 9.8 3.8 7.1C1.1 4.4 2 2.5 2 2.5Z" stroke="rgba(255,255,255,.6)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+                <div><div class="inf2-lbl">Phone</div><div class="inf2-val"><a href="tel:+2340000000000">Add your phone number</a></div></div>
+              </div>
+              <div class="inf2">
+                <div class="inf2-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="2.5" width="11" height="9" rx="1.5" stroke="rgba(255,255,255,.6)" stroke-width="1.3"/><path d="M1.5 5L7 8.5L12.5 5" stroke="rgba(255,255,255,.6)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+                <div><div class="inf2-lbl">Email</div><div class="inf2-val"><a href="mailto:hello@odontaldental.com">Add your email address</a></div></div>
+              </div>
+              <div class="inf2">
+                <div class="inf2-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="rgba(255,255,255,.6)" stroke-width="1.3"/><path d="M7 4V7.5L9 9" stroke="rgba(255,255,255,.6)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+                <div>
+                  <div class="inf2-lbl">Hours</div>
+                  <div class="hrs-g2" style="margin-top:.4rem;">
+                    <div class="hr2"><span class="hrd">Mon – Fri</span><span class="hrt">8:00 AM – 6:00 PM</span></div>
+                    <div class="hr2"><span class="hrd">Saturday</span><span class="hrt">9:00 AM – 4:00 PM</span></div>
+                    <div class="hr2"><span class="hrd">Sunday</span><span class="hrc">Closed</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="inf2">
+                <div class="inf2-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2C5 2 3 3.8 3 6C3 8.5 5 10 6 11.5L7 13L8 11.5C9 10 11 8.5 11 6C11 3.8 9 2 7 2Z" stroke="rgba(255,255,255,.6)" stroke-width="1.3"/></svg></div>
+                <div><div class="inf2-lbl">Location</div><div class="inf2-val">Nigeria<br><span style="font-size:.7rem;opacity:.45;">Address shared on confirmation</span></div></div>
+              </div>
+            </div>
+            <div>
+              <a href="https://www.instagram.com/odontaldentalclinicng" target="_blank" class="bk-setmore">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="3" stroke="rgba(255,255,255,.8)" stroke-width="1.3"/><circle cx="7" cy="7" r="2.5" stroke="rgba(255,255,255,.8)" stroke-width="1.3"/><circle cx="10" cy="4" r=".8" fill="rgba(255,255,255,.8)"/></svg>
+                Follow on Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right form -->
+        <div class="col-lg-8">
+          <div class="bk-right">
+            <div id="bk-f">
+              <div class="bk-r-title">Your Appointment Details</div>
+              <div class="bk-r-sub">All fields required. We'll confirm via phone or WhatsApp.</div>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="flbl">Full Name</label><input type="text" class="finp" placeholder="e.g. Chidera Okafor" id="fn"></div>
+                <div class="col-md-6"><label class="flbl">Phone Number</label><input type="tel" class="finp" placeholder="+234 …" id="fp"></div>
+                <div class="col-12">
+                  <label class="flbl">Select Service</label>
+                  <select class="finp" id="fs">
+                    <option value="">Choose a service…</option>
+                    <optgroup label="General Dentistry">
+                      <option>Dental Consultation</option>
+                      <option>Scaling & Polishing</option>
+                      <option>Dental X-Ray</option>
+                      <option>Tooth Extraction (Routine)</option>
+                      <option>Surgical Extraction</option>
+                      <option>Fluoride Therapy</option>
+                    </optgroup>
+                    <optgroup label="Cosmetic">
+                      <option>Teeth Whitening</option>
+                      <option>Dental Veneers</option>
+                      <option>Composite Bonding</option>
+                      <option>Tooth Gems</option>
+                    </optgroup>
+                    <optgroup label="Restorative">
+                      <option>Dental Crowns</option>
+                      <option>Root Canal Treatment</option>
+                      <option>Dental Fillings</option>
+                      <option>Dental Implants</option>
+                      <option>Dentures</option>
+                    </optgroup>
+                    <optgroup label="Orthodontics">
+                      <option>Braces Consultation</option>
+                      <option>Fashion / Decorative Braces</option>
+                    </optgroup>
+                    <optgroup label="Paediatric">
+                      <option>Children's Dental Checkup</option>
+                      <option>Kids Extraction</option>
+                      <option>Kids Fillings</option>
+                      <option>Kids Fluoride Therapy</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="col-12"><label class="flbl">Preferred Date</label><input type="date" class="finp" id="fd"></div>
+                <div class="col-12">
+                  <label class="flbl">Preferred Time</label>
+                  <div class="tslots">
+                    <div class="tslot" data-t="8:00 AM">8:00 AM</div>
+                    <div class="tslot" data-t="9:00 AM">9:00 AM</div>
+                    <div class="tslot" data-t="10:00 AM">10:00 AM</div>
+                    <div class="tslot" data-t="11:00 AM">11:00 AM</div>
+                    <div class="tslot" data-t="12:00 PM">12:00 PM</div>
+                    <div class="tslot" data-t="2:00 PM">2:00 PM</div>
+                    <div class="tslot" data-t="3:00 PM">3:00 PM</div>
+                    <div class="tslot" data-t="4:00 PM">4:00 PM</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button class="btn-bk2" id="bkbtn" onclick="submitBk()">
+                    Confirm My Appointment
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5H12M8.5 4L12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="bk-success2" id="bk-sc">
+              <div class="sc2-icon">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M6 14L11 19L22 8" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="sc2-title">Appointment Requested!</div>
+              <div class="sc2-sub" id="sc-txt">We'll confirm your booking shortly. See you soon!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta">
+  <div class="container position-relative" style="z-index:1;">
+    <div style="display:flex;justify-content:center;margin-bottom:1.25rem;">
+      <div class="s-chip" style="background:rgba(45,189,182,.15);color:var(--teal);border:1px solid rgba(45,189,182,.25);">Ready to smile?</div>
+    </div>
+    <h2 class="cta-h fu">Your best smile is <em>one visit away</em></h2>
+    <p class="cta-s fu d1">Gentle, professional dental care that puts your comfort first. Book today and experience the Odontal difference.</p>
+    <div class="fu d2" style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1rem;">
+      <a href="#booking" class="btn-cta">
+        Book Appointment Now
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://www.instagram.com/odontaldentalclinicng" target="_blank" class="btn-cta-ph">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="1.5" width="10" height="10" rx="3" stroke="currentColor" stroke-width="1.3"/><circle cx="6.5" cy="6.5" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="9.8" cy="3.2" r=".8" fill="currentColor"/></svg>
+        @odontaldentalclinicng
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div style="width:32px;height:32px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.5 3.5C3.5 3.5 2 4 1.5 6.5C1 9 1.5 11 2.5 12.5C3 13.5 3.5 17.5 5 17.5C6.5 17.5 7 13.5 7.5 12.5C8 11.5 8.5 11 9 11C9.5 11 10 11.5 10.5 12.5C11 13.5 11.5 17.5 13 17.5C14.5 17.5 15 13.5 15.5 12.5C16.5 11 17 9 16.5 6.5C16 4 14.5 3.5 13 3.5C11.5 3.5 10.5 4.5 9 4.5C7.5 4.5 6.5 3.5 5 3.5C4.2 3.5 3.8 3.5 3.5 3.5Z" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="f-logo-n">Odontal Dental Clinic</div>
+        </div>
+        <div class="f-tag2">Your smile is our passion. Expert dental care with warmth and precision — right here in Nigeria.</div>
+        <a href="https://www.instagram.com/odontaldentalclinicng" target="_blank" class="f-ig" style="margin-top:1.2rem;display:inline-flex;">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="1.5" width="10" height="10" rx="3" stroke="currentColor" stroke-width="1.3"/><circle cx="6.5" cy="6.5" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="9.8" cy="3.2" r=".8" fill="currentColor"/></svg>
+          @odontaldentalclinicng
+        </a>
+      </div>
+      <div class="col-lg-2 col-6" style="display:flex;flex-direction:column;">
+        <div class="f-h">Services</div>
+        <a href="#services" class="f-a">Consultation</a>
+        <a href="#services" class="f-a">Scaling & Polishing</a>
+        <a href="#services" class="f-a">Teeth Whitening</a>
+        <a href="#services" class="f-a">Root Canal</a>
+        <a href="#services" class="f-a">Dental Crowns</a>
+      </div>
+      <div class="col-lg-2 col-6" style="display:flex;flex-direction:column;">
+        <div class="f-h">More</div>
+        <a href="#services" class="f-a">Tooth Gems</a>
+        <a href="#services" class="f-a">Braces</a>
+        <a href="#services" class="f-a">Kids Dentistry</a>
+        <a href="#services" class="f-a">Extractions</a>
+        <a href="#services" class="f-a">Dental Fillings</a>
+      </div>
+      <div class="col-lg-3" style="display:flex;flex-direction:column;">
+        <div class="f-h">Contact</div>
+        <a href="tel:+2340000000000" class="f-a">Phone — Add number</a>
+        <a href="mailto:hello@odontaldental.com" class="f-a">Email — Add email</a>
+        <a href="#booking" class="f-a">Book an Appointment →</a>
+        <a href="https://www.instagram.com/odontaldentalclinicng" target="_blank" class="f-a">Instagram →</a>
+      </div>
+    </div>
+    <div class="f-bot2">
+      <span>© 2025 Odontal Dental Clinic · Nigeria</span>
+      <span style="color:rgba(255,255,255,.22);">Your smile is our passion.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Loader
+(()=>{
+  const ld=document.getElementById('loader');
+  const hide=()=>{ld.classList.add('out');document.body.classList.add('rdy');};
+  Promise.all([new Promise(r=>setTimeout(r,2800)),document.fonts?document.fonts.ready:Promise.resolve()]).then(hide);
+})();
+
+// Navbar
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>60),{passive:true});
+
+// Reveal
+const fus=document.querySelectorAll('.fu');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:.1});
+fus.forEach(el=>obs.observe(el));
+
+// Cat filter
+document.querySelectorAll('.ctab').forEach(t=>{
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.ctab').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on');
+    const c=this.dataset.c;
+    document.querySelectorAll('#sgrid .sc').forEach(s=>{
+      s.style.display=(c==='all'||s.dataset.c===c)?'flex':'none';
+    });
+  });
+});
+
+// Time slots
+let selT=null;
+document.querySelectorAll('.tslot').forEach(s=>{
+  s.addEventListener('click',function(){
+    document.querySelectorAll('.tslot').forEach(x=>x.classList.remove('sel'));
+    this.classList.add('sel');selT=this.dataset.t;
+  });
+});
+
+// Date min
+document.getElementById('fd').min=new Date().toISOString().split('T')[0];
+
+// Submit
+function submitBk(){
+  const n=document.getElementById('fn').value.trim();
+  const p=document.getElementById('fp').value.trim();
+  const s=document.getElementById('fs').value;
+  const d=document.getElementById('fd').value;
+  const btn=document.getElementById('bkbtn');
+  if(!n||!p||!s||!d||!selT){
+    btn.style.cssText='background:#e53e3e;';
+    btn.textContent='Please fill in all fields';
+    setTimeout(()=>{
+      btn.style.cssText='';
+      btn.innerHTML='Confirm My Appointment <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5H12M8.5 4L12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    },2000);return;
+  }
+  const form=document.getElementById('bk-f');
+  const sc=document.getElementById('bk-sc');
+  form.style.cssText='opacity:0;transition:opacity .3s;';
+  setTimeout(()=>{
+    form.style.display='none';sc.style.display='block';
+    document.getElementById('sc-txt').textContent=
+      `${n.split(' ')[0]}, your ${s} on ${d} at ${selT} is confirmed! We'll reach you at ${p} shortly.`;
+    sc.style.cssText='display:block;opacity:0;transition:opacity .4s;';
+    setTimeout(()=>{sc.style.opacity='1';},50);
+  },320);
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const t=document.querySelector(this.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
